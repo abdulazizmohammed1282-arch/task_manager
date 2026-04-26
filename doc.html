@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>توثيق أكاديمي - TaskFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#fff;color:#1a1a2e;font-size:14pt;line-height:1.8}
+@page{size:A4;margin:2.5cm}
+@media print{.no-print{display:none}.page-break{page-break-before:always}}
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a2e,#6C63FF);color:#fff;text-align:center;padding:40px;page-break-after:always}
+.cover h1{font-size:36pt;font-weight:900;margin-bottom:20px;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
+.cover h2{font-size:20pt;font-weight:600;opacity:0.9;margin-bottom:30px}
+.cover .info{background:rgba(255,255,255,0.15);border-radius:12px;padding:20px 40px;margin-top:30px;font-size:13pt}
+.cover .info p{margin:6px 0}
+h2.section-title{font-size:20pt;color:#6C63FF;border-right:5px solid #6C63FF;padding-right:15px;margin:40px 0 20px}
+h3{font-size:15pt;color:#1a1a2e;margin:25px 0 10px}
+p{margin-bottom:12px;text-align:justify}
+.code-block{background:#1a1a2e;color:#a8ff78;border-radius:8px;padding:20px;margin:20px 0;font-family:'Courier New',monospace;font-size:10pt;direction:ltr;text-align:left;overflow-x:auto;white-space:pre}
+.layer-box{border:2px solid #6C63FF;border-radius:10px;padding:15px 20px;margin:10px 0;background:#f8f7ff}
+.layer-box strong{color:#6C63FF}
+.challenge-box{background:#fff3f3;border-right:4px solid #e74c3c;padding:15px 20px;margin:15px 0;border-radius:0 8px 8px 0}
+.solution-box{background:#f0fff4;border-right:4px solid #27ae60;padding:15px 20px;margin:15px 0;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0}
+th{background:#6C63FF;color:#fff;padding:10px;text-align:center}
+td{padding:10px;border:1px solid #ddd;text-align:center}
+tr:nth-child(even){background:#f8f7ff}
+.screen-card{border:1px solid #e0e0e0;border-radius:10px;padding:15px 20px;margin:15px 0;border-top:4px solid #6C63FF}
+.screen-card h4{color:#6C63FF;font-size:13pt;margin-bottom:8px}
+.refs{background:#f8f7ff;border-radius:10px;padding:20px;margin-top:20px}
+.refs li{margin:8px 0;color:#555}
+footer{text-align:center;color:#999;font-size:10pt;margin-top:40px;padding-top:20px;border-top:1px solid #eee}
+.toc{background:#f8f7ff;border-radius:10px;padding:25px;margin:30px 0}
+.toc h3{color:#6C63FF;margin-bottom:15px}
+.toc ol{padding-right:20px}
+.toc li{margin:8px 0;color:#333}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>تطبيق إدارة المهام<br>TaskFlow</h1>
+  <h2>توثيق أكاديمي شامل</h2>
+  <div class="info">
+    <p><strong>التقنية المستخدمة:</strong> Flutter / Dart</p>
+    <p><strong>المعمارية:</strong> Clean Architecture + Provider Pattern</p>
+    <p><strong>التخزين:</strong> SharedPreferences (محلي)</p>
+    <p><strong>تاريخ الإنجاز:</strong> أبريل 2026</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h3>📋 فهرس المحتويات</h3>
+  <ol>
+    <li>المقدمة وأهداف المشروع</li>
+    <li>بيئة التطوير والأدوات</li>
+    <li>هيكلة المشروع</li>
+    <li>المعمارية المستخدمة</li>
+    <li>مراحل التنفيذ العملي</li>
+    <li>الشاشات والواجهات</li>
+    <li>إدارة البيانات</li>
+    <li>إدارة الحالة</li>
+    <li>التحديات والحلول</li>
+    <li>الخاتمة والمراجع</li>
+  </ol>
+</div>
+
+<h2 class="section-title">1. المقدمة وأهداف المشروع</h2>
+<p>
+تطبيق <strong>TaskFlow</strong> هو تطبيق جوّال متكامل لإدارة المهام اليومية، تم تطويره باستخدام إطار عمل Flutter.
+يهدف التطبيق إلى مساعدة المستخدمين على تنظيم مهامهم اليومية بكفاءة عالية، مع واجهة مستخدم أنيقة تدعم اللغة العربية بالكامل.
+</p>
+<h3>أهداف المشروع</h3>
+<ul style="padding-right:25px;margin-bottom:15px">
+  <li>بناء تطبيق Flutter كامل يتبع مبادئ الكود النظيف (Clean Code)</li>
+  <li>تطبيق معمارية Clean Architecture لضمان قابلية الصيانة والتوسع</li>
+  <li>إدارة الحالة باستخدام Provider Pattern</li>
+  <li>تخزين البيانات محلياً باستخدام SharedPreferences</li>
+  <li>دعم الوضع الداكن والفاتح وتوطين اللغة العربية</li>
+</ul>
+
+<h2 class="section-title">2. بيئة التطوير والأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الإصدار / التفاصيل</th></tr>
+  <tr><td>Flutter SDK</td><td>3.x أو أحدث</td></tr>
+  <tr><td>Dart SDK</td><td>3.0.0 أو أحدث</td></tr>
+  <tr><td>بيئة التطوير</td><td>Android Studio / VS Code</td></tr>
+  <tr><td>إدارة الحزم</td><td>pub.dev</td></tr>
+  <tr><td>نظام التشغيل</td><td>Windows 11</td></tr>
+  <tr><td>نظام التحكم بالإصدارات</td><td>Git</td></tr>
+</table>
+
+<h3>الحزم المستخدمة (Dependencies)</h3>
+<div class="code-block">dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2         # إدارة الحالة
+  shared_preferences: ^2.3.2  # التخزين المحلي
+  uuid: ^4.5.1             # توليد معرفات فريدة
+  intl: ^0.19.0            # دعم التواريخ والتوطين
+  flutter_slidable: ^3.1.1 # تأثيرات السحب على البطاقات
+  fl_chart: ^0.69.0        # رسوم بيانية للإحصائيات
+  google_fonts: ^6.2.1     # خطوط Google</div>
+
+<h2 class="section-title">3. هيكلة المشروع</h2>
+<p>اعتمد المشروع على هيكل مجلدات منظم يعكس طبقات المعمارية:</p>
+<div class="code-block">task_manager/
+└── lib/
+    ├── main.dart                    # نقطة الدخول
+    ├── core/
+    │   ├── constants/app_constants.dart
+    │   ├── theme/app_theme.dart
+    │   └── utils/date_utils.dart
+    ├── domain/
+    │   └── entities/task.dart       # كيان المهمة
+    ├── data/
+    │   └── repositories/task_repository.dart
+    └── presentation/
+        ├── providers/
+        │   ├── task_provider.dart
+        │   └── settings_provider.dart
+        ├── screens/  (6 شاشات)
+        └── widgets/  (5 مكونات)</div>
+
+<h2 class="section-title">4. المعمارية المستخدمة</h2>
+<p>
+اعتمد المشروع على <strong>Clean Architecture</strong> التي تفصل كود التطبيق إلى طبقات مستقلة، مما يجعله قابلاً للاختبار والصيانة والتوسع.
+</p>
+<div class="layer-box"><strong>🎨 طبقة العرض (Presentation):</strong> الشاشات، الويدجت، ومزودي الحالة (Provider). مسؤولة عن عرض البيانات للمستخدم وتلقّي تفاعلاته.</div>
+<div class="layer-box"><strong>🏛️ طبقة المنطق التجاري (Domain):</strong> كيانات البيانات وقواعد العمل. هذه الطبقة مستقلة تماماً ولا تعتمد على أي إطار عمل.</div>
+<div class="layer-box"><strong>💾 طبقة البيانات (Data):</strong> مستودع المهام (Repository) والتواصل مع SharedPreferences.</div>
+<div class="layer-box"><strong>🔧 طبقة الأساس (Core):</strong> الثوابت، الثيم، والأدوات المشتركة بين جميع الطبقات.</div>
+
+<h3>نمط Provider لإدارة الحالة</h3>
+<p>تم استخدام <strong>Provider Pattern</strong> لإدارة حالة التطبيق بشكل مركزي. يحقن <code>MultiProvider</code> في <code>main.dart</code> تبعيات <code>TaskProvider</code> و<code>SettingsProvider</code> في شجرة الواجهة بأكملها.</p>
+
+<h2 class="section-title">5. مراحل التنفيذ العملي</h2>
+
+<h3>المرحلة 1: إنشاء المشروع</h3>
+<div class="code-block">flutter create task_manager --org com.student.taskmanager</div>
+
+<h3>المرحلة 2: إعداد التبعيات</h3>
+<p>تعديل <code>pubspec.yaml</code> وإضافة الحزم المطلوبة، ثم تشغيل:</p>
+<div class="code-block">flutter pub get</div>
+
+<h3>المرحلة 3: بناء هيكل المجلدات</h3>
+<div class="code-block">New-Item -ItemType Directory -Force -Path `
+  "lib\core\constants", "lib\core\theme", "lib\core\utils",
+  "lib\domain\entities", "lib\data\repositories",
+  "lib\presentation\providers", "lib\presentation\screens",
+  "lib\presentation\widgets"</div>
+
+<h3>المرحلة 4: كتابة كيان المهمة (Task Entity)</h3>
+<p>الكيان يطبق مبدأ <strong>Immutability</strong> - لا يمكن تعديل خصائصه مباشرة، بل يُنشأ نسخة جديدة:</p>
+<div class="code-block">class Task {
+  const Task({
+    required this.id,
+    required this.title,
+    required this.priority,  // TaskPriority: low | medium | high
+    required this.category,  // TaskCategory: personal | work | study...
+    required this.dueDate,
+    this.isCompleted = false,
+  });
+
+  // Immutable Update Pattern
+  Task copyWith({String? title, bool? isCompleted, ...}) {
+    return Task(id: id, title: title ?? this.title, ...);
+  }
+
+  // Serialization
+  Map toJson() => {'id': id, 'title': title, ...};
+  factory Task.fromJson(Map json) => Task(id: json['id'], ...);
+}</div>
+
+<h3>المرحلة 5: كتابة المستودع (Repository)</h3>
+<p>يطبق <strong>Repository Pattern</strong> لفصل منطق الوصول للبيانات:</p>
+<div class="code-block">class TaskRepository {
+  Future&lt;List&lt;Task&gt;&gt; getAllTasks() async { ... }
+  Future&lt;bool&gt; addTask(Task task) async { ... }
+  Future&lt;bool&gt; updateTask(Task task) async { ... }
+  Future&lt;bool&gt; deleteTask(String id) async { ... }
+  Future&lt;bool&gt; toggleTaskCompletion(String id) async { ... }
+}</div>
+
+<h3>المرحلة 6: كتابة مزود الحالة (TaskProvider)</h3>
+<div class="code-block">class TaskProvider extends ChangeNotifier {
+  List&lt;Task&gt; get filteredTasks { /* فلترة + ترتيب */ }
+  List&lt;Task&gt; get pendingTasks   => _tasks.where(!isCompleted);
+  List&lt;Task&gt; get overdueTasks   => _tasks.where(dueDate.isBefore(now));
+  Map get statistics => { 'total': ..., 'completed': ..., 'rate': ... };
+
+  Future&lt;void&gt; loadTasks()   async { ... }
+  Future&lt;bool&gt; addTask(task) async { ... notifyListeners(); }
+  void setSearchQuery(String q) { _searchQuery = q; notifyListeners(); }
+}</div>
+
+<h3>المرحلة 7: بناء الشاشات والواجهات</h3>
+<p>بُنيت الشاشات الست وربطت بمزودي الحالة عبر <code>Consumer&lt;TaskProvider&gt;</code> و<code>context.read()</code>.</p>
+
+<h3>المرحلة 8: تشغيل التحليل والاختبار</h3>
+<div class="code-block">flutter analyze    # التحقق من جودة الكود
+flutter test       # تشغيل الاختبارات</div>
+
+<h2 class="section-title">6. الشاشات والواجهات</h2>
+
+<div class="screen-card">
+  <h4>1. شاشة البداية (Splash Screen)</h4>
+  <p>تُعرض عند تشغيل التطبيق. تحتوي على تأثيرات حركية (Animation) باستخدام <code>AnimationController</code>، وتقوم بتحميل بيانات المهام في الخلفية ثم الانتقال تلقائياً إلى الشاشة الرئيسية.</p>
+</div>
+
+<div class="screen-card">
+  <h4>2. الشاشة الرئيسية (Home Screen)</h4>
+  <p>تعرض قائمة المهام مع شريط بحث وفلاتر (حسب الأولوية والفئة). تتضمن 4 بطاقات إحصائية سريعة. تستخدم <code>flutter_slidable</code> للسحب لحذف أو إكمال المهام.</p>
+</div>
+
+<div class="screen-card">
+  <h4>3. شاشة إضافة/تعديل المهمة (Add Task Screen)</h4>
+  <p>نموذج كامل يتضمن: عنوان المهمة، الوصف، الأولوية (منخفضة/متوسطة/عالية)، الفئة (6 فئات)، وتاريخ الاستحقاق. يُستخدم لإضافة مهمة جديدة أو تعديل مهمة قائمة.</p>
+</div>
+
+<div class="screen-card">
+  <h4>4. شاشة تفاصيل المهمة (Task Detail Screen)</h4>
+  <p>تعرض جميع تفاصيل المهمة مع أزرار: إكمال، تعديل، حذف. تعرض حالة المهمة (متأخرة/مكتملة/قيد التنفيذ).</p>
+</div>
+
+<div class="screen-card">
+  <h4>5. شاشة الإحصائيات (Statistics Screen)</h4>
+  <p>تعرض مخططات بيانية بمكتبة <code>fl_chart</code>: مخطط دائري لنسبة الإنجاز، توزيع الأولويات، وإحصاء المهام حسب الفئة.</p>
+</div>
+
+<div class="screen-card">
+  <h4>6. شاشة الإعدادات (Settings Screen)</h4>
+  <p>تتيح تغيير وضع الثيم (داكن/فاتح/تلقائي) وخيارات أخرى محفوظة عبر SharedPreferences.</p>
+</div>
+
+<h2 class="section-title">7. إدارة البيانات</h2>
+<p>
+اعتمد التطبيق على <strong>SharedPreferences</strong> للتخزين المحلي. يتم تحويل كائنات <code>Task</code> إلى <code>JSON String</code> عند الحفظ، وإعادة بنائها عند القراءة:
+</p>
+<div class="code-block">// الحفظ: Task → JSON String
+Future&lt;bool&gt; _saveTasks(List&lt;Task&gt; tasks) async {
+  final json = jsonEncode(tasks.map((t) =&gt; t.toJson()).toList());
+  return await _prefs.setString('tasks_key', json);
+}
+
+// القراءة: JSON String → List&lt;Task&gt;
+Future&lt;List&lt;Task&gt;&gt; getAllTasks() async {
+  final json = _prefs.getString('tasks_key');
+  if (json == null) return [];
+  final list = jsonDecode(json) as List;
+  return list.map((e) =&gt; Task.fromJson(e)).toList();
+}</div>
+
+<h2 class="section-title">8. إدارة الحالة</h2>
+<p>تم استخدام <strong>Provider Pattern</strong> مع <code>ChangeNotifier</code>. يتم حقن التبعيات في جذر التطبيق:</p>
+<div class="code-block">MultiProvider(
+  providers: [
+    Provider&lt;TaskRepository&gt;(create: (_) =&gt; TaskRepository()),
+    ChangeNotifierProxyProvider&lt;TaskRepository, TaskProvider&gt;(
+      create: (ctx) =&gt; TaskProvider(repository: ctx.read()),
+      update: (ctx, repo, prev) =&gt; prev ?? TaskProvider(repository: repo),
+    ),
+    ChangeNotifierProvider&lt;SettingsProvider&gt;(
+      create: (_) =&gt; SettingsProvider(),
+    ),
+  ],
+  child: MaterialApp(...),
+)</div>
+
+<h2 class="section-title">9. التحديات والحلول</h2>
+
+<div class="challenge-box">
+  <strong>🔴 التحدي 1: خطأ setState() أثناء البناء</strong><br>
+  <em>Exception: setState() or markNeedsBuild() called during build</em><br>
+  ظهر هذا الخطأ لأن <code>SplashScreen</code> كانت تستدعي <code>loadTasks()</code> مباشرةً في <code>initState()</code>، مما يطلق <code>notifyListeners()</code> أثناء بناء شجرة الواجهة.
+</div>
+<div class="solution-box">
+  <strong>✅ الحل:</strong> استخدام <code>WidgetsBinding.instance.addPostFrameCallback</code> لتأجيل الاستدعاء إلى ما بعد اكتمال أول frame:
+</div>
+<div class="code-block">@override
+void initState() {
+  super.initState();
+  _initAnimations();
+  // ✅ يُنفَّذ بعد اكتمال بناء أول frame
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    _initApp();
+  });
+}</div>
+
+<div class="challenge-box">
+  <strong>🔴 التحدي 2: أخطاء في أنواع البيانات</strong><br>
+  أخطاء من نوع <code>CardTheme</code> يجب أن يكون <code>CardThemeData</code>، و<code>withOpacity()</code> مُهمَل لصالح <code>withValues(alpha:)</code>.
+</div>
+<div class="solution-box">
+  <strong>✅ الحل:</strong> تحديث الكود ليتوافق مع أحدث إصدارات Flutter SDK، واستخدام <code>flutter analyze</code> لاكتشاف جميع الأخطاء وإصلاحها.
+</div>
+
+<div class="challenge-box">
+  <strong>🔴 التحدي 3: Import غير مستخدم</strong><br>
+  تحذيرات متعددة لاستيراد مكتبات غير مستخدمة في بعض الملفات.
+</div>
+<div class="solution-box">
+  <strong>✅ الحل:</strong> مراجعة جميع الملفات وإزالة الـ imports غير الضرورية بعد تشغيل <code>flutter analyze</code>.
+</div>
+
+<h2 class="section-title">10. الخاتمة والمراجع</h2>
+<p>
+تم تطوير تطبيق <strong>TaskFlow</strong> بنجاح باتباع مبادئ Clean Architecture وClean Code، مما أسفر عن تطبيق قابل للصيانة والتوسع. استخدام Provider Pattern وفّر إدارة حالة بسيطة وفعّالة، كما أن الاعتماد على SharedPreferences للتخزين المحلي ضمن عمل التطبيق دون الحاجة إلى خادم خارجي.
+</p>
+<p>يُعدّ هذا المشروع نموذجاً عملياً على تطبيق المفاهيم الأكاديمية في تطوير التطبيقات، بدءاً من التصميم المعماري ووصولاً إلى التنفيذ والاختبار.</p>
+
+<div class="refs">
+  <h3>📚 المراجع</h3>
+  <ol style="padding-right:25px">
+    <li>Flutter Official Documentation - flutter.dev</li>
+    <li>Dart Programming Language - dart.dev</li>
+    <li>Robert C. Martin - Clean Architecture (2017)</li>
+    <li>Provider Package Documentation - pub.dev/packages/provider</li>
+    <li>SharedPreferences Package - pub.dev/packages/shared_preferences</li>
+    <li>fl_chart Documentation - pub.dev/packages/fl_chart</li>
+  </ol>
+</div>
+
+<footer>
+  <p>TaskFlow — توثيق أكاديمي شامل | Flutter Task Management Application | أبريل 2026</p>
+</footer>
+
+</body>
+</html>
